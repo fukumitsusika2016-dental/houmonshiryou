@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>歯科検診表</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="login" class="login-screen">
+    <div class="login-card">
+      <img src="logo.png" alt="ふくみつ歯科医院ロゴ" class="login-logo">
+      <h1>歯科検診表</h1>
+      <p>パスワードを入力してください</p>
+      <input id="passwordInput" type="password" placeholder="パスワード" autocomplete="current-password">
+      <button id="loginBtn" type="button">開く</button>
+      <p id="loginError" class="login-error"></p>
+    </div>
+  </section>
+
+  <div id="app" class="hidden">
+    <div class="toolbar no-print">
+      <button type="button" onclick="window.print()">PDF確認 / 印刷</button>
+    </div>
+
+    <main class="sheet">
+      <header class="top-header">
+        <div class="clinic-brand">
+          <img src="logo.png" alt="ふくみつ歯科医院ロゴ">
+          <div class="clinic-name">
+            <div>医療法人ベルサンテ</div>
+            <div>ふくみつ歯科医院</div>
+          </div>
+        </div>
+
+        <h1>歯科検診表</h1>
+
+        <div class="date-fixed">
+          検診日：<span id="visitDateText"></span>
+        </div>
+      </header>
+
+      <section class="patient-row">
+        <label class="name-field">
+          <span>お名前</span>
+          <input id="patientName" type="text">
+          <b>様</b>
+        </label>
+
+        <div class="right-fields">
+          <label class="date-input no-print">
+            <span>検診日入力</span>
+            <input id="visitDate" type="date">
+          </label>
+
+          <label class="dentist-input">
+            <span>担当医</span>
+            <select id="dentistName">
+              <option value="">選択してください</option>
+              <option>福光琢弥</option>
+              <option>福光さやか</option>
+              <option>秋山元</option>
+              <option>浅田かれん</option>
+              <option>大和寛明</option>
+              <option>緒方康二</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="section photo-section">
+        <div class="section-title-row">
+          <h2>口腔内写真</h2>
+          <label class="photo-button no-print">
+            写真を選択
+            <input id="photoInput" type="file" accept="image/*" multiple hidden>
+          </label>
+        </div>
+        <div id="photoGrid" class="photo-grid"></div>
+      </section>
+
+      <section class="section">
+        <h2>口腔内の状況</h2>
+        <textarea id="oralStatus" placeholder="現在のお口の状態を記入してください。"></textarea>
+      </section>
+
+      <section class="section">
+        <h2>治療計画</h2>
+
+        <div class="plan-buttons no-print">
+          <button type="button" data-plan="歯周病治療：歯肉の炎症があります。歯石をとっていきます。">歯周病治療</button>
+          <button type="button" data-plan="義歯治療（調整/修理）：義歯の調整、修理を行います。">義歯治療</button>
+          <button type="button" data-plan="義歯作成：新たに義歯を作成します。">義歯作成</button>
+          <button type="button" data-plan="虫歯治療：虫歯の治療をします。樹脂で埋めていきます。">虫歯治療</button>
+          <button type="button" data-plan="嚥下機能低下：飲み込みの機能が低下しています。トレーニングをして、誤嚥をしにくくしていきます。">嚥下機能低下</button>
+        </div>
+
+        <textarea id="treatmentPlan" placeholder="治療計画を記入してください。"></textarea>
+      </section>
+
+      <section class="section memo-section">
+        <h2>補足事項</h2>
+        <textarea id="memo" placeholder="必要に応じて補足事項を記入してください。"></textarea>
+      </section>
+
+      <p class="notice">
+        ※現時点の診断です。レントゲンなどの検査結果により変更が生じる場合があります。
+      </p>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
